@@ -29,11 +29,11 @@ export function Hero() {
       {/* drifting aurora light (pure CSS, GPU-composited) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:radial-gradient(ellipse_75%_70%_at_50%_42%,black,transparent)]"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="animate-aurora-a absolute left-1/2 top-[30%] h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-brand/25 blur-[120px]" />
-        <div className="animate-aurora-b absolute left-[18%] top-[45%] h-[28rem] w-[28rem] rounded-full bg-brand/20 blur-[120px]" />
-        <div className="animate-aurora-c absolute right-[14%] top-[22%] h-[26rem] w-[26rem] rounded-full bg-cyan-300/20 blur-[110px] dark:bg-cyan-400/15" />
+        <div className="animate-aurora-a absolute left-[calc(50%-26rem)] top-[calc(30%-9rem)] h-[52rem] w-[52rem] bg-[radial-gradient(closest-side,rgba(0,203,187,0.24),rgba(0,203,187,0.13)_45%,rgba(0,203,187,0.03)_78%,transparent)]" />
+        <div className="animate-aurora-b absolute left-[calc(18%-8rem)] top-[calc(45%-12rem)] h-[44rem] w-[44rem] bg-[radial-gradient(closest-side,rgba(0,203,187,0.15),rgba(0,203,187,0.08)_45%,rgba(0,203,187,0.02)_78%,transparent)]" />
+        <div className="animate-aurora-c absolute right-[calc(14%-8rem)] top-[calc(22%-8rem)] h-[42rem] w-[42rem] bg-[radial-gradient(closest-side,rgba(83,234,253,0.17),rgba(83,234,253,0.09)_45%,rgba(83,234,253,0.02)_78%,transparent)]" />
       </div>
       {/* faint dotted grid for texture */}
       <motion.div
@@ -123,11 +123,7 @@ export function Hero() {
         aria-hidden
       >
         <div className="flex h-9 w-5 items-start justify-center rounded-full border border-foreground/20 p-1">
-          <motion.span
-            animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
-            className="h-1.5 w-1 rounded-full bg-brand"
-          />
+          <span className="animate-scroll-hint h-1.5 w-1 rounded-full bg-brand" />
         </div>
       </motion.div>
     </section>

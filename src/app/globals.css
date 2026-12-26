@@ -171,6 +171,10 @@
     0%, 100% { transform: translate3d(0, 6%, 0) scale(0.95); opacity: 0.7; }
     50% { transform: translate3d(6%, -8%, 0) scale(1.2); opacity: 1; }
   }
+  @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+  @keyframes scroll-hint { 50% { transform: translate3d(0, 10px, 0); } }
+  .animate-marquee { animation: marquee 28s linear infinite; }
+  .animate-scroll-hint { animation: scroll-hint 1.6s ease-in-out infinite; }
   .animate-aurora-a { animation: aurora-a 20s ease-in-out infinite; }
   .animate-aurora-b { animation: aurora-b 26s ease-in-out infinite; }
   .animate-aurora-c { animation: aurora-c 32s ease-in-out infinite; }
@@ -179,7 +183,9 @@
   @media (prefers-reduced-motion: reduce) {
     .animate-aurora-a,
     .animate-aurora-b,
-    .animate-aurora-c {
+    .animate-aurora-c,
+    .animate-marquee,
+    .animate-scroll-hint {
       animation: none;
     }
   }

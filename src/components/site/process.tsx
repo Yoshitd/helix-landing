@@ -55,7 +55,7 @@ export function Process() {
           {steps.map((s) => (
             <article
               key={s.no}
-              className="relative flex h-[22rem] w-[80vw] shrink-0 flex-col justify-between rounded-3xl border border-white/10 bg-white/[0.03] p-9 backdrop-blur-sm sm:w-[26rem] dark:border-black/10 dark:bg-black/[0.02]"
+              className="relative flex h-[22rem] w-[80vw] shrink-0 flex-col justify-between rounded-3xl border border-white/10 bg-white/[0.03] p-9 sm:w-[26rem] dark:border-black/10 dark:bg-black/[0.02]"
             >
               <span className="text-7xl font-semibold tracking-tighter text-brand/90">
                 {s.no}

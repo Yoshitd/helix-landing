@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "motion/react";
 import type { IconType } from "react-icons";
 import {
   SiTypescript,
@@ -35,11 +32,7 @@ export function Marquee() {
         The stack we ship on
       </p>
       <div className="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
-        <motion.div
-          className="flex w-max gap-12 pr-12"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ repeat: Infinity, ease: "linear", duration: 28 }}
-        >
+        <div className="animate-marquee flex w-max gap-12 pr-12">
           {[...items, ...items].map(({ label, Icon }, i) => (
             <span
               key={`${label}-${i}`}
@@ -49,7 +42,7 @@ export function Marquee() {
               {label}
             </span>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -32,7 +32,7 @@ export function Navbar() {
         className={cn(
           "flex w-full max-w-5xl items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-300",
           scrolled
-            ? "border-border bg-background/80 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-xl"
+            ? "border-border bg-background/95 shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
             : "border-transparent bg-transparent",
         )}
       >
