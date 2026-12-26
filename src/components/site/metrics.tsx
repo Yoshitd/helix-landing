@@ -57,6 +57,9 @@ export function Metrics() {
           A decade of building means we&rsquo;ve learned where projects go to
           die — and how to keep yours out of that graveyard.
         </p>
+        <p className="mt-4 text-sm font-medium text-foreground/70">
+          Placeholder figures. Helix is a concept.
+        </p>
       </Reveal>
 
       <div className="mt-16 grid grid-cols-2 gap-y-12 md:grid-cols-4">

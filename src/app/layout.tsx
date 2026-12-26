@@ -14,9 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Helix — Software solutions, quietly powerful",
+  title: "Helix (concept project) — landing page design",
   description:
-    "Helix designs and ships software that moves your business forward. Strategy, engineering, and platforms — built to last.",
+    "A concept landing page for a fictional software company. Helix is not a real company; its clients, quotes and figures are invented.",
+  robots: { index: false },
 };
 
 export default function RootLayout({

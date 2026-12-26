@@ -137,7 +137,6 @@
   }
   html {
     @apply font-sans;
-    scroll-behavior: smooth;
   }
   ::selection {
     background: var(--brand);
@@ -178,9 +177,6 @@
 
   /* respect reduced-motion globally */
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
     .animate-aurora-a,
     .animate-aurora-b,
     .animate-aurora-c {

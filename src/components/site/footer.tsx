@@ -3,7 +3,7 @@ import { Logo } from "./logo";
 const cols = [
   { title: "Platform", links: ["Product engineering", "Cloud & platform", "AI integration", "Data platforms"] },
   { title: "Company", links: ["About", "Work", "Careers", "Journal"] },
-  { title: "Connect", links: ["hello@helix.dev", "LinkedIn", "GitHub", "X / Twitter"] },
+  { title: "Connect", links: ["LinkedIn", "GitHub", "X / Twitter"] },
 ];
 
 export function Footer() {
@@ -36,9 +36,9 @@ export function Footer() {
         ))}
       </div>
       <div className="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-3 border-t border-border pt-8 text-xs text-foreground/45 sm:flex-row">
-        <p>© {new Date().getFullYear()} Helix Labs. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Helix, a concept project.</p>
         <p className="flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand" /> All systems operational
+          <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Not a real company
         </p>
       </div>
     </footer>

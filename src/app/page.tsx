@@ -1,4 +1,6 @@
 import { ScrollProgress } from "@/components/site/scroll-progress";
+import { ConceptBanner } from "@/components/site/concept-banner";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { Tracer } from "@/components/site/tracer";
 import { Navbar } from "@/components/site/navbar";
 import { Hero } from "@/components/site/hero";
@@ -15,7 +17,9 @@ import { Footer } from "@/components/site/footer";
 export default function Home() {
   return (
     <div className="relative">
+      <ConceptBanner />
       <ScrollProgress />
+      <SmoothScroll />
       <Tracer />
       <Navbar />
       <main className="flex-1">

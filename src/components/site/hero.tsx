@@ -53,7 +53,7 @@ export function Hero() {
           className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand-soft px-4 py-1.5 text-xs font-medium text-brand"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-          Now booking Q3 engagements
+          Concept project
         </motion.span>
 
         <h1 className="text-balance mt-7 text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl md:text-7xl">

@@ -39,6 +39,9 @@ export function Testimonials() {
         <h2 className="text-balance mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
           Teams that bet on us, twice.
         </h2>
+        <p className="mt-4 text-sm font-medium text-foreground/70">
+          Sample quotes. These people and companies are invented.
+        </p>
       </Reveal>
 
       <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">

@@ -33,7 +33,7 @@ export function Contact() {
     setErrors(next);
     if (Object.keys(next).length) return;
 
-    // No backend yet — simulate a send, then show the success state.
+    // Concept site: simulate a send, then say plainly that nothing was sent.
     setSubmitting(true);
     await new Promise((r) => setTimeout(r, 900));
     setSubmitting(false);
@@ -41,7 +41,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="px-6 pb-28 md:pb-36">
+    <section id="contact" className="scroll-mt-28 px-6 pb-28 md:pb-36">
       <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-brand px-6 py-16 md:px-14 md:py-20">
         <div
           aria-hidden
@@ -58,10 +58,7 @@ export function Contact() {
               business days with a plan — no slide deck required.
             </p>
             <p className="mt-6 text-sm text-white/70">
-              Prefer email?{" "}
-              <a href="mailto:hello@helix.dev" className="font-medium text-white underline underline-offset-4">
-                hello@helix.dev
-              </a>
+              This is a concept site, so the form is a demo and sends nothing.
             </p>
           </div>
 
@@ -80,9 +77,9 @@ export function Contact() {
                       <path d="m5 13 4 4 10-10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </span>
-                  <h3 className="mt-4 text-xl font-semibold">Message sent</h3>
+                  <h3 className="mt-4 text-xl font-semibold">Demo complete</h3>
                   <p className="mt-2 text-sm text-foreground/60">
-                    Thanks — we&rsquo;ll be in touch within two business days.
+                    Nothing was sent or saved. Helix is a concept project.
                   </p>
                 </motion.div>
               ) : (
@@ -112,7 +109,7 @@ export function Contact() {
                     disabled={submitting}
                     className="h-11 w-full rounded-full bg-brand text-brand-foreground hover:bg-brand/90"
                   >
-                    {submitting ? "Sending…" : "Send message"}
+                    {submitting ? "Sending…" : "Try the demo form"}
                   </Button>
                 </motion.form>
               )}

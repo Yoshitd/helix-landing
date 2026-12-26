@@ -23,7 +23,7 @@ const ANCHOR = 0.62;
  */
 export function Tracer() {
   const pathRef = useRef<SVGPathElement>(null);
-  const [size, setSize] = useState({ w: 0, h: 0, vh: 0 });
+  const [size, setSize] = useState({ w: 0, h: 0, vh: 0, start: 0 });
   const [d, setD] = useState("");
   const [ready, setReady] = useState(false);
   const lengthRef = useRef(0);
@@ -34,6 +34,10 @@ export function Tracer() {
 
   // dot only moves horizontally; driven directly so it stays exactly on the line
   const dotX = useMotionValue(0);
+  // hidden until the anchor reaches the start of the line, then fades in
+  const dotOpacity = useTransform(scrollY, (v) =>
+    Math.min(1, Math.max(0, (v + size.vh * ANCHOR - size.start) / 80)),
+  );
 
   // measure the document + (re)build the snaking path (before paint)
   useIsoLayoutEffect(() => {
@@ -41,8 +45,12 @@ export function Tracer() {
       const w = document.documentElement.clientWidth;
       const h = document.documentElement.scrollHeight;
       const vh = window.innerHeight;
-      setSize({ w, h, vh });
-      setD(buildPath(w, h));
+      // begin below the hero and the marquee so nothing crosses the headline
+      const intro = document.getElementById("top");
+      const last = intro?.nextElementSibling ?? intro;
+      const start = last ? last.getBoundingClientRect().bottom + window.scrollY : 0;
+      setSize({ w, h, vh, start });
+      setD(buildPath(w, h, start));
     };
     measure();
 
@@ -96,7 +104,7 @@ export function Tracer() {
           Motion controls translateX on this element, so all centering lives on
           the child to avoid a transform clash. Rendered only once positioned. */}
       {ready && (
-      <motion.div style={{ x: dotX, top: `${ANCHOR * 100}%` }} className="absolute left-0">
+      <motion.div style={{ x: dotX, opacity: dotOpacity, top: `${ANCHOR * 100}%` }} className="absolute left-0">
         <div className="absolute h-[9px] w-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand shadow-[0_0_16px_4px_rgba(0,203,187,0.55)]">
           <div className="absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/40 blur-md" />
           <div className="absolute left-1/2 top-1/2 h-[3px] w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white" />
@@ -119,14 +127,15 @@ function xAtY(path: SVGPathElement, length: number, targetY: number) {
   return path.getPointAtLength((lo + hi) / 2).x;
 }
 
-/** Smooth alternating left/right S-curve from the top of the page to the bottom. */
-function buildPath(w: number, h: number) {
-  const cols = [0.5, 0.13, 0.87, 0.16, 0.84, 0.5, 0.14, 0.86, 0.5];
+/** Smooth alternating left/right S-curve from `start` to the bottom of the page. */
+function buildPath(w: number, h: number, start: number) {
+  // the first stretch stays in the right margin, clear of the first headline
+  const cols = [0.95, 0.95, 0.13, 0.87, 0.16, 0.84, 0.14, 0.86, 0.5];
   const n = cols.length;
-  let d = `M ${w * cols[0]} 0`;
+  let d = `M ${w * cols[0]} ${start}`;
   for (let i = 1; i < n; i++) {
-    const y0 = (h * (i - 1)) / (n - 1);
-    const y1 = (h * i) / (n - 1);
+    const y0 = start + ((h - start) * (i - 1)) / (n - 1);
+    const y1 = start + ((h - start) * i) / (n - 1);
     const x0 = w * cols[i - 1];
     const x1 = w * cols[i];
     const cy0 = y0 + (y1 - y0) * 0.5;
